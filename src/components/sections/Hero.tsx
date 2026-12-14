@@ -2,59 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 import { Button } from "@/components/ui/Button";
 import { RecovaDashboard } from "@/components/ui/RecovaDashboard";
 import { siteConfig } from "@/config/site";
 import { hero } from "@/data/home";
-import { heroVariants, transitions, widgetColumnVariants } from "@/lib/motion";
-
-/** One floating artwork tile in the hero's side columns. */
-function Widget({
-  src,
-  w,
-  h,
-  top,
-  left,
-  rotate,
-  radius,
-  shadow,
-}: {
-  src: string;
-  w: number;
-  h: number;
-  top: number;
-  left: number;
-  rotate: number;
-  radius: number;
-  shadow: string;
-}) {
-  return (
-    <div
-      className="absolute overflow-hidden"
-      style={{
-        width: w,
-        height: h,
-        top,
-        left,
-        borderRadius: radius,
-        transform: `rotate(${rotate}deg)`,
-        boxShadow: shadow,
-      }}
-    >
-      <Image
-        src={src}
-        alt=""
-        width={w}
-        height={h}
-        className="size-full object-cover"
-        style={{ borderRadius: radius }}
-      />
-    </div>
-  );
-}
+import { heroVariants, transitions } from "@/lib/motion";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -62,13 +16,6 @@ export function Hero() {
   // resolved state directly rather than a shortened animation.
   const animate = reduceMotion ? undefined : "visible";
   const initial = reduceMotion ? "visible" : "hidden";
-
-  // The widget columns slide a shorter distance on tablet (±111px vs ±201px),
-  // matching the project's per-breakpoint override.
-  const [widgetTravel, setWidgetTravel] = useState(201);
-  useEffect(() => {
-    setWidgetTravel(window.matchMedia("(min-width: 1320px)").matches ? 201 : 111);
-  }, []);
 
   return (
     <section
@@ -129,32 +76,20 @@ export function Hero() {
           />
         </motion.div>
 
-        {/* Widget columns are hidden on phone, matching the Framer variants. */}
-        <motion.div
-          variants={widgetColumnVariants("left", widgetTravel)}
-          initial={initial}
-          animate={animate}
-          transition={transitions.widgetColumn}
-          className="absolute top-0 -left-[90px] hidden h-[725px] w-[217px] tablet:block desktop:left-0"
-        >
-          {hero.widgets.left.map((widget) => (
-            <Widget key={widget.src} {...widget} shadow="var(--shadow-widget)" />
-          ))}
-          <div className="absolute inset-x-0 top-[300px] h-[345px] bg-linear-to-b from-transparent to-page" />
-        </motion.div>
+      </div>
 
-        <motion.div
-          variants={widgetColumnVariants("right", widgetTravel)}
-          initial={initial}
-          animate={animate}
-          transition={transitions.widgetColumn}
-          className="absolute top-0 -right-[90px] hidden h-[725px] w-[201px] tablet:block desktop:right-0"
-        >
-          {hero.widgets.right.map((widget) => (
-            <Widget key={widget.src} {...widget} shadow="var(--shadow-widget-alt)" />
-          ))}
-          <div className="absolute top-[300px] right-[-16px] left-0 h-[345px] bg-linear-to-b from-transparent to-page" />
-        </motion.div>
+      <div className="rev-crew" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((id) => (
+          <Image
+            key={id}
+            src={`/images/rev/flow-emoji-${id}.webp`}
+            alt=""
+            width={256}
+            height={256}
+            priority
+            unoptimized
+          />
+        ))}
       </div>
 
       {/* ------------------------------------------------------------ content */}
@@ -183,21 +118,8 @@ export function Hero() {
               initial={initial}
               animate={animate}
               transition={transitions.badge}
-              className="flex items-center gap-[6px] overflow-hidden rounded-pill bg-surface py-2 pr-[14px] pl-2 shadow-[var(--shadow-badge)]"
+              className="flex items-center gap-[6px] overflow-hidden rounded-pill bg-surface py-2 px-[14px] shadow-[var(--shadow-badge)]"
             >
-              <span className="relative flex h-[26px] w-[60px] shrink-0">
-                {hero.badge.avatars.map((avatar, index) => (
-                  <Image
-                    key={avatar}
-                    src={avatar}
-                    alt=""
-                    width={26}
-                    height={26}
-                    className="absolute top-0 size-[26px] rounded-pill shadow-[0_0_0_2px_#ffffff]"
-                    style={{ left: index * 15 }}
-                  />
-                ))}
-              </span>
               <span className="text-[16px] leading-6 text-ink-600">
                 {hero.badge.text}
               </span>
@@ -381,3 +303,4 @@ export function Hero() {
     </section>
   );
 }
+

@@ -336,3 +336,46 @@
     animation: none !important;
   }
 }
+
+/* Rev artwork from the original Recova presentation. */
+.rev-crew {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: min(100%, 1600px);
+  height: 640px;
+}
+.rev-crew img {
+  position: absolute;
+  width: clamp(112px, 12vw, 194px);
+  height: auto;
+  filter: drop-shadow(0 12px 13px #183f6c1c);
+  animation: rev-hover 6s ease-in-out infinite alternate;
+}
+.rev-crew img:nth-child(1) {left: 2.6%; top: 16%; rotate: -10deg}
+.rev-crew img:nth-child(2) {left: 9%; top: 58%; rotate: 8deg; animation-delay: -3.8s}
+.rev-crew img:nth-child(3) {right: 2.6%; top: 16%; rotate: 10deg; animation-delay: -2s}
+.rev-crew img:nth-child(4) {right: 10%; top: 55%; rotate: -6deg; animation-delay: -4.5s}
+.rev-crew img:nth-child(5) {right: 25%; top: 79%; width: clamp(92px, 8vw, 130px); rotate: 9deg; animation-delay: -1s}
+@keyframes rev-hover {from{transform:translateY(-5px)}to{transform:translateY(9px)}}
+@media (min-width: 810px) and (max-width: 1319px) {
+  #hero h1 {max-width: 68vw}
+  #hero h1 + p {max-width: min(62vw, 620px)}
+  .rev-crew img {width: 13vw}
+  .rev-crew img:nth-child(1) {left: 2%; top: 25%}
+  .rev-crew img:nth-child(2) {left: 5%; top: 62%}
+  .rev-crew img:nth-child(3) {right: 2%; top: 25%}
+  .rev-crew img:nth-child(4) {right: 4%; top: 59%}
+  .rev-crew img:nth-child(5) {right: 18%; top: 80%}
+}
+@media (max-width: 809px) {
+  #hero {padding-top: 108px; gap: 24px}
+  .rev-crew {position: relative; display: flex; justify-content: center; height: auto; max-width: 520px}
+  .rev-crew img:nth-child(n) {position: static; width: 21%; aspect-ratio: 1; margin-inline: -1%; object-fit: contain}
+  .rev-crew img:nth-child(odd) {translate: 0 6px}
+  #hero h1 {text-wrap: balance}
+}
+@media (prefers-reduced-motion: reduce) {
+  .rev-crew img {animation: none}
+}
+
